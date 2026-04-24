@@ -1,0 +1,56 @@
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.0.2 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/ResNet.py", line 5, in <module>
+    import torch
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/__init__.py", line 1382, in <module>
+    from .functional import *  # noqa: F403
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/functional.py", line 7, in <module>
+    import torch.nn.functional as F
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/nn/__init__.py", line 1, in <module>
+    from .modules import *  # noqa: F403
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/nn/modules/__init__.py", line 35, in <module>
+    from .transformer import TransformerEncoder, TransformerDecoder, \
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/nn/modules/transformer.py", line 20, in <module>
+    device: torch.device = torch.device(torch._C._get_default_device()),  # torch.device('cpu'),
+/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/nn/modules/transformer.py:20: UserWarning: Failed to initialize NumPy: _ARRAY_API not found (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:84.)
+  device: torch.device = torch.device(torch._C._get_default_device()),  # torch.device('cpu'),
+Traceback (most recent call last):
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/ResNet.py", line 7, in <module>
+    import torchvision.models as models
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torchvision/__init__.py", line 6, in <module>
+    from torchvision import _meta_registrations, datasets, io, models, ops, transforms, utils
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torchvision/models/__init__.py", line 2, in <module>
+    from .convnext import *
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torchvision/models/convnext.py", line 8, in <module>
+    from ..ops.misc import Conv2dNormActivation, Permute
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torchvision/ops/__init__.py", line 1, in <module>
+    from ._register_onnx_ops import _register_custom_op
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torchvision/ops/_register_onnx_ops.py", line 5, in <module>
+    from torch.onnx import symbolic_opset11 as opset11
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/onnx/__init__.py", line 46, in <module>
+    from ._internal.exporter import (  # usort:skip. needs to be last to avoid circular import
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/onnx/_internal/exporter.py", line 42, in <module>
+    from torch.onnx._internal.fx import (
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/onnx/_internal/fx/__init__.py", line 1, in <module>
+    from .patcher import ONNXTorchPatcher
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/onnx/_internal/fx/patcher.py", line 11, in <module>
+    import transformers  # type: ignore[import]
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/transformers/__init__.py", line 27, in <module>
+    from . import dependency_versions_check
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/transformers/dependency_versions_check.py", line 16, in <module>
+    from .utils.versions import require_version, require_version_core
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/transformers/utils/__init__.py", line 24, in <module>
+    from .auto_docstring import (
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/transformers/utils/auto_docstring.py", line 30, in <module>
+    from .generic import ModelOutput
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/transformers/utils/generic.py", line 465, in <module>
+    _torch_pytree.register_pytree_node(
+AttributeError: module 'torch.utils._pytree' has no attribute 'register_pytree_node'

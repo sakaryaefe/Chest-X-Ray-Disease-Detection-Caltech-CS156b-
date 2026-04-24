@@ -1,0 +1,12 @@
+Train: 160343 | Val: 17815
+Using device: cuda
+  No Finding                      pos_weight: 8.50
+  Enlarged Cardiomediastinum      pos_weight: 22.90
+  Cardiomegaly                    pos_weight: 7.85
+  Lung Opacity                    pos_weight: 0.06
+  Pneumonia                       pos_weight: 65.12
+  Pleural Effusion                pos_weight: 1.60
+  Pleural Other                   pos_weight: 0.01
+  Fracture                        pos_weight: 24.85
+  Support Devices                 pos_weight: 0.04
+Backbone frozen.

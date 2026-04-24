@@ -1,0 +1,61 @@
+Train: 160343 | Val: 17815
+/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/cuda/__init__.py:283: UserWarning: 
+    Found GPU0 Tesla P100-PCIE-16GB which is of cuda capability 6.0.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (7.0) - (12.0)
+    
+  warnings.warn(
+/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/cuda/__init__.py:304: UserWarning: 
+    Please install PyTorch with a following CUDA
+    configurations:  12.6 following instructions at
+    https://pytorch.org/get-started/locally/
+    
+  warnings.warn(matched_cuda_warn.format(matched_arches))
+/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/cuda/__init__.py:326: UserWarning: 
+Tesla P100-PCIE-16GB with CUDA capability sm_60 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_70 sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.
+If you want to use the Tesla P100-PCIE-16GB GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  warnings.warn(
+  No Finding                      pos_weight: 8.50
+  Enlarged Cardiomediastinum      pos_weight: 22.90
+  Cardiomegaly                    pos_weight: 7.85
+  Lung Opacity                    pos_weight: 0.06
+  Pneumonia                       pos_weight: 65.12
+  Pleural Effusion                pos_weight: 1.60
+  Pleural Other                   pos_weight: 0.01
+  Fracture                        pos_weight: 24.85
+  Support Devices                 pos_weight: 0.04
+/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=ResNet50_Weights.IMAGENET1K_V1`. You can also use `weights=ResNet50_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Backbone frozen.
+Traceback (most recent call last):
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/ResNet.py", line 217, in <module>
+    loss = criterion(model(images), labels)
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/ResNet.py", line 114, in forward
+    return self.backbone(x)  
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torchvision/models/resnet.py", line 285, in forward
+    return self._forward_impl(x)
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torchvision/models/resnet.py", line 269, in _forward_impl
+    x = self.bn1(x)
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/nn/modules/batchnorm.py", line 173, in forward
+    self.num_batches_tracked.add_(1)  # type: ignore[has-type]
+torch.AcceleratorError: CUDA error: no kernel image is available for execution on the device
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+

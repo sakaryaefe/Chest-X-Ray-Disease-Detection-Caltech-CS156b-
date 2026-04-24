@@ -1,0 +1,55 @@
+
+A module that was compiled using NumPy 1.x cannot be run in
+NumPy 2.0.2 as it may crash. To support both 1.x and 2.x
+versions of NumPy, modules must be compiled with NumPy 2.0.
+Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+
+If you are a user of the module, the easiest solution will be to
+downgrade to 'numpy<2' or try to upgrade the affected module.
+We expect that some modules will need time to support NumPy 2.
+
+Traceback (most recent call last):  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/ResNet.py", line 7, in <module>
+    import torchvision.models as models
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torchvision/__init__.py", line 6, in <module>
+    from torchvision import datasets, io, models, ops, transforms, utils
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torchvision/models/__init__.py", line 17, in <module>
+    from . import detection, optical_flow, quantization, segmentation, video
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torchvision/models/detection/__init__.py", line 1, in <module>
+    from .faster_rcnn import *
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torchvision/models/detection/faster_rcnn.py", line 16, in <module>
+    from .anchor_utils import AnchorGenerator
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torchvision/models/detection/anchor_utils.py", line 10, in <module>
+    class AnchorGenerator(nn.Module):
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torchvision/models/detection/anchor_utils.py", line 63, in AnchorGenerator
+    device: torch.device = torch.device("cpu"),
+/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torchvision/models/detection/anchor_utils.py:63: UserWarning: Failed to initialize NumPy: _ARRAY_API not found (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:84.)
+  device: torch.device = torch.device("cpu"),
+Traceback (most recent call last):
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/ResNet.py", line 238, in <module>
+    for images, labels in train_loader:
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/utils/data/dataloader.py", line 633, in __next__
+    data = self._next_data()
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/utils/data/dataloader.py", line 1345, in _next_data
+    return self._process_data(data)
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/utils/data/dataloader.py", line 1371, in _process_data
+    data.reraise()
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/_utils.py", line 644, in reraise
+    raise exception
+RuntimeError: Caught RuntimeError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/utils/data/_utils/worker.py", line 308, in _worker_loop
+    data = fetcher.fetch(index)
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/utils/data/_utils/fetch.py", line 51, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torch/utils/data/_utils/fetch.py", line 51, in <listcomp>
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/ResNet.py", line 63, in __getitem__
+    image = self.transform(image)
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torchvision/transforms/transforms.py", line 95, in __call__
+    img = t(img)
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torchvision/transforms/transforms.py", line 137, in __call__
+    return F.to_tensor(pic)
+  File "/resnick/groups/CS156b/from_central/2026/peakyblinders/.venv/lib64/python3.9/site-packages/torchvision/transforms/functional.py", line 166, in to_tensor
+    img = torch.from_numpy(np.array(pic, mode_to_nptype.get(pic.mode, np.uint8), copy=True))
+RuntimeError: Numpy is not available
+
