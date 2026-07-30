@@ -242,8 +242,6 @@ Training multiple deep learning models required careful use of shared GPU resour
 └── README.md
 ```
 
-> The structure above should be updated to match the organization of the final repository.
-
 ---
 
 ## Running the Project
